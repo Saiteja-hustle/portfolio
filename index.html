@@ -11,6 +11,7 @@
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 :root{--paper:#F2F2EE;--ink:#15151A;--teal:#0E8C7A;--muted:#55555C;--border:#DEDEDA}
@@ -37,8 +38,9 @@ a:hover,a:focus,a:active{color:#15151A;text-decoration-color:#0E8C7A;text-decora
 .brain-icons a:hover{border-color:#0E8C7A;color:#0E8C7A}
 .brain-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,40px)}
 .brain-viewport{margin-top:16px;height:520px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)}
-.brain-track{display:flex;flex-direction:column;gap:20px;animation:brain-scroll 45s linear infinite}
-.brain-track.brain-track-short{animation-duration:45s}
+.brain-track{display:flex;flex-direction:column;gap:20px;animation:brain-scroll 24s linear infinite}
+.brain-track.brain-track-short{animation-duration:24s}
+@media (max-width:640px){.brain-track,.brain-track.brain-track-short{animation-duration:16s}}
 .brain-track:hover{animation-play-state:paused}
 @keyframes brain-scroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 .brain-card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 10px 30px -12px rgba(21,21,26,0.18);}
@@ -112,7 +114,7 @@ a:hover,a:focus,a:active{color:#15151A;text-decoration-color:#0E8C7A;text-decora
 <!-- HERO -->
 <section style="padding: 0 0 clamp(64px, 10vw, 112px); display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 40px">
-<img class="hero-photo" src="/assets/b7a10cc0ece089b600fda08bddcede47.jpg" alt="Tj (Sai Teja Challapalli)">
+<img class="hero-photo" src="/assets/hero-photo.webp" alt="Tj (Sai Teja Challapalli)">
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-top: 4px">
 <p style="margin: 0; font-size: 13px; line-height: 1.6; font-weight: 500; letter-spacing: 0.02em; color: #55555C">AI-Native Growth Marketer · 2x Founder · Scaled 30+ Brands · Indie Maker · Micro SaaS<span class="term-cursor" aria-hidden="true" style="height: 11px; vertical-align: -1px"></span></p>
 <h1 style="margin: 0; font-size: clamp(30px, 5.2vw, 52px); line-height: 1.12; font-weight: 400; letter-spacing: -0.02em; color: #15151A">forward-deployed marketer who <strong class="hero-highlight" style="font-weight: 700">builds AI agents and systems</strong> to do the parts of the job that used to take me hours.</h1>
@@ -142,7 +144,7 @@ a:hover,a:focus,a:active{color:#15151A;text-decoration-color:#0E8C7A;text-decora
 <h2 class="reveal" style="margin: 0; font-size: 15px; font-weight: 600">GitHub contributions</h2>
 <a class="mono" href="https://github.com/Saiteja-hustle" target="_blank" rel="noopener" style="font-size: 12px; display: inline-flex; align-items: center; min-height: 44px">github.com/Saiteja-hustle</a>
 </div>
-<img class="reveal" src="https://ghchart.rshah.org/0E8C7A/Saiteja-hustle" alt="Saiteja Challapalli's GitHub contribution graph" style="width: 100%; height: auto; display: block">
+<img class="reveal" src="https://ghchart.rshah.org/0E8C7A/Saiteja-hustle" alt="Saiteja Challapalli's GitHub contribution graph" loading="lazy" style="width: 100%; height: auto; display: block">
 <p class="mono reveal" style="margin: 0; font-size: 12px; color: #55555C; display: flex; align-items: center; gap: 8px"><span class="live-dot" aria-hidden="true"></span>live, pulls straight from GitHub, updates with every commit</p>
 </section>
 
