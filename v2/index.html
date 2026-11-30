@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AI Marketing with TJ</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/v2/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/v2/assets/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/v2/assets/favicon-192.png">
+<link rel="shortcut icon" href="/v2/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/v2/assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--paper:#F2F2EE;--ink:#15151A;--teal:#0E8C7A;--muted:#55555C;--border:#DEDEDA}
+html{color-scheme:light}
+body{margin:0;background:#F2F2EE}
+a{color:#15151A;text-decoration:underline;text-decoration-color:#0E8C7A;text-decoration-thickness:1.5px;text-underline-offset:4px}
+a:visited{color:#15151A;text-decoration-color:#0E8C7A}
+a:hover,a:focus,a:active{color:#15151A;text-decoration-color:#0E8C7A;text-decoration-thickness:3px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.hiw-dot{animation:hiw-dot 10s linear infinite}
+.hiw-title{animation:hiw-on 10s linear infinite}
+@keyframes hiw-dot{from{top:0%}to{top:100%}}
+@keyframes hiw-on{0%,19%{color:#0E8C7A}21%,100%{color:#15151A}}
+.hiw-dot.hiw-b{animation-name:hiw-dot-b}
+.hiw-title.hiw-b{animation-name:hiw-on-b}
+@keyframes hiw-dot-b{from{top:0%}to{top:100%}}
+@keyframes hiw-on-b{0%,19%{color:#0E8C7A}21%,100%{color:#15151A}}
+.hiw-replay{cursor:pointer}
+.hiw-replay:hover{text-decoration-thickness:3px}
+@media (prefers-reduced-motion: reduce){.hiw-dot,.hiw-dot.hiw-b{animation:none;display:none}.hiw-title,.hiw-title.hiw-b{animation:none;color:#15151A}.hiw-replay{display:none}}
+.brain-icons{display:flex;gap:12px}
+.brain-icons a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;border:1.5px solid #15151A;text-decoration:none;color:#15151A;transition:border-color .2s ease,color .2s ease}
+.brain-icons a:hover{border-color:#0E8C7A;color:#0E8C7A}
+.brain-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,40px)}
+.brain-viewport{margin-top:16px;height:520px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)}
+.brain-track{display:flex;flex-direction:column;gap:20px;animation:brain-scroll 45s linear infinite}
+.brain-track.brain-track-short{animation-duration:45s}
+.brain-track:hover{animation-play-state:paused}
+@keyframes brain-scroll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.brain-card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 10px 30px -12px rgba(21,21,26,0.18);}
+.brain-img{width:100%;display:block;border-radius:8px}
+@media (max-width: 640px){.brain-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){.brain-track{animation:none}.brain-dup{display:none}.brain-viewport{height:auto;overflow:visible;-webkit-mask-image:none;mask-image:none}}
+
+/* scroll progress bar */
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:0%;background:var(--teal);z-index:1000}
+
+/* kinetic scroll reveals */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* live pulse (github graph + terminal "building" status) */
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);animation:live-pulse 2s infinite}
+@keyframes live-pulse{0%{box-shadow:0 0 0 0 rgba(14,140,122,.45)}70%{box-shadow:0 0 0 7px rgba(14,140,122,0)}100%{box-shadow:0 0 0 0 rgba(14,140,122,0)}}
+@media (prefers-reduced-motion: reduce){.live-dot{animation:none}}
+
+/* build log terminal */
+.term{background:var(--ink);border-radius:14px;overflow:hidden}
+.term-bar{display:flex;align-items:center;gap:6px;padding:14px 18px;border-bottom:1px solid rgba(242,242,238,.1)}
+.term-dot{width:9px;height:9px;border-radius:50%;background:rgba(242,242,238,.18)}
+.term-body{padding:2px 18px 6px}
+.term-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 0;border-bottom:1px solid rgba(242,242,238,.08);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;line-height:1.6;color:rgba(242,242,238,.72)}
+.term-row:last-child{border-bottom:none}
+.term-status{display:flex;align-items:center;gap:8px;flex:0 0 auto;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.04em;color:rgba(242,242,238,.5);padding-top:2px}
+.term-led{width:7px;height:7px;border-radius:50%;flex:0 0 auto;background:var(--teal)}
+.term-led.building{animation:live-pulse 1.6s infinite}
+.term-led.ongoing{background:transparent;border:1.5px solid rgba(242,242,238,.4)}
+.term-cursor{display:inline-block;width:6px;height:13px;background:var(--teal);margin-left:3px;animation:term-blink 1s step-end infinite;vertical-align:-2px}
+@keyframes term-blink{50%{opacity:0}}
+.term-wave{display:flex;align-items:flex-end;gap:2px;height:12px}
+.term-wave span{display:block;width:2px;background:var(--teal);border-radius:1px;animation:term-wave-bar 1.1s ease-in-out infinite}
+.term-wave span:nth-child(1){animation-delay:0s}
+.term-wave span:nth-child(2){animation-delay:.15s}
+.term-wave span:nth-child(3){animation-delay:.3s}
+.term-wave span:nth-child(4){animation-delay:.1s}
+.term-wave span:nth-child(5){animation-delay:.25s}
+@keyframes term-wave-bar{0%,100%{height:3px}50%{height:12px}}
+@media (prefers-reduced-motion: reduce){.term-led.building,.term-cursor{animation:none}.term-wave span{animation:none;height:6px}}
+
+/* hero highlight + nav */
+.hero-highlight{background-image:linear-gradient(transparent 60%, rgba(14,140,122,.32) 60%);padding:0 .04em}
+.site-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px;padding-bottom:clamp(28px,5vw,44px)}
+.site-nav a{font-size:14px;text-decoration:none;color:#15151A;display:inline-flex;align-items:center;min-height:44px}
+.site-nav a:hover{text-decoration:underline;text-decoration-color:#0E8C7A;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.site-nav-links{display:flex;gap:clamp(12px,3vw,28px);flex-wrap:wrap;margin:-12px 0}
+.hero-photo{flex:0 0 240px;width:240px;height:280px;object-fit:cover;object-position:50% 25%}
+@media (max-width:480px){.hero-photo{flex-basis:160px;width:160px;height:188px}}
+@media (max-width:400px){.site-nav a{font-size:13px}}
+</style>
+</head>
+<body>
+<div id="scroll-progress" aria-hidden="true"></div>
+<div style="background: #F2F2EE; color: #15151A; font-family: 'Instrument Sans', system-ui, sans-serif; min-height: 100vh; -webkit-font-smoothing: antialiased">
+<main style="max-width: 760px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px)">
+
+<!-- NAV -->
+<nav class="site-nav" style="padding-top: clamp(20px, 4vw, 32px)">
+<span class="mono" style="font-size: 14px; font-weight: 600; color: #15151A">tj</span>
+<div class="site-nav-links">
+<a href="https://tj.signalux.co/portfolio" target="_blank" rel="noopener">Portfolio</a>
+<a href="https://signalux.co" target="_blank" rel="noopener">Writing</a>
+<a href="https://tj.signalux.co" target="_blank" rel="noopener">Shipped so far</a>
+<a href="https://www.linkedin.com/in/saitejachallapalli/" target="_blank" rel="noopener">Connect</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section style="padding: 0 0 clamp(64px, 10vw, 112px); display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 40px">
+<img class="hero-photo" src="/v2/assets/b7a10cc0ece089b600fda08bddcede47.jpg" alt="Tj (Sai Teja Challapalli)">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-top: 4px">
+<p style="margin: 0; font-size: 13px; line-height: 1.6; font-weight: 500; letter-spacing: 0.02em; color: #55555C">AI-Native Growth Marketer · 2x Founder · Scaled 30+ Brands · Indie Maker · Micro SaaS<span class="term-cursor" aria-hidden="true" style="height: 11px; vertical-align: -1px"></span></p>
+<h1 style="margin: 0; font-size: clamp(30px, 5.2vw, 52px); line-height: 1.12; font-weight: 400; letter-spacing: -0.02em; color: #15151A">forward-deployed marketer who <strong class="hero-highlight" style="font-weight: 700">builds AI agents</strong> to run the parts of the job that used to take me.</h1>
+</div>
+</div>
+<p style="margin: 0; font-size: clamp(17px, 2.4vw, 20px); line-height: 1.55; color: #15151A; max-width: 620px"><strong style="font-weight: 600">6+ years</strong> in growth across <strong style="font-weight: 600">30+ startups</strong>, including VC-backed fintechs KoinX and BondbloX. built <strong style="font-weight: 600">3</strong> of my own along the way.</p>
+
+<ul style="list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; border-bottom: 1px solid #DEDEDA">
+<li style="border-top: 1px solid #DEDEDA; padding: 14px 0; font-size: 16px; line-height: 1.5"><strong style="font-weight: 600">30+ brands</strong> across <strong style="font-weight: 600">12+ industries</strong></li>
+<li style="border-top: 1px solid #DEDEDA; padding: 14px 0; font-size: 16px; line-height: 1.5"><strong style="font-weight: 600">KoinX:</strong> <strong style="font-weight: 600">100K+ users</strong> in under 90 days. early-stage growth consultant, CAC under $0.50</li>
+<li style="border-top: 1px solid #DEDEDA; padding: 14px 0; font-size: 16px; line-height: 1.5"><strong style="font-weight: 600">Saras:</strong> <strong style="font-weight: 600">100K+ users</strong> as growth consultant, on its way to Shark Tank</li>
+</ul>
+
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px">
+<p style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.4">Hiring? Curious? <a href="https://www.linkedin.com/in/saitejachallapalli/" target="_blank" rel="noopener">DM me</a>.</p>
+<p style="margin: 0; display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 15px">
+<a href="https://x.com/SaitejaChallap1" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px">X</a>
+<a href="https://cal.com/tj-signalux/20min" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px">Book a call</a>
+<a href="https://drive.google.com/file/d/1CvznT1jAglhCRse_71kt5-etiqxWaUgt/view?usp=sharing" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px">Download résumé</a>
+</p>
+</div>
+</section>
+
+<!-- GITHUB CONTRIBUTIONS -->
+<section style="border-top: 1px solid #DEDEDA; padding: clamp(48px, 8vw, 88px) 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px">
+<h2 class="reveal" style="margin: 0; font-size: 15px; font-weight: 600">GitHub contributions</h2>
+<a class="mono" href="https://github.com/Saiteja-hustle" target="_blank" rel="noopener" style="font-size: 12px; display: inline-flex; align-items: center; min-height: 44px">github.com/Saiteja-hustle</a>
+</div>
+<img class="reveal" src="https://ghchart.rshah.org/0E8C7A/Saiteja-hustle" alt="Saiteja Challapalli's GitHub contribution graph" style="width: 100%; height: auto; display: block">
+<p class="mono reveal" style="margin: 0; font-size: 12px; color: #55555C; display: flex; align-items: center; gap: 8px"><span class="live-dot" aria-hidden="true"></span>live, pulls straight from GitHub, updates with every commit</p>
+</section>
+
+<!-- HOW I WORK -->
+<section style="border-top: 1px solid #DEDEDA; padding: clamp(48px, 8vw, 88px) 0; display: flex; flex-direction: column; gap: 32px">
+<h2 class="reveal" style="margin: 0; font-size: clamp(28px, 4.8vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">How I Work</h2>
+<button type="button" id="hiw-replay" class="hiw-replay" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin: -16px 0 -12px; padding: 0; border: 0; background: none; font-family: inherit; font-size: 15px; color: #15151A; text-decoration: underline; text-decoration-color: #0E8C7A; text-decoration-thickness: 1.5px; text-underline-offset: 4px">replay ↻</button>
+<div style="display: flex; gap: clamp(16px, 4vw, 28px)">
+<div aria-hidden="true" style="position: relative; flex: 0 0 12px">
+<div style="position: absolute; top: 0; bottom: 0; left: 5.5px; width: 1px; background: #DEDEDA"></div>
+<div id="hiw-dot" class="hiw-dot" style="position: absolute; top: 0; left: 1px; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: #0E8C7A"></div>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; flex: 1 1 auto; min-width: 0; display: grid; grid-auto-rows: 1fr">
+<li style="padding: 0 0 28px; display: flex; flex-direction: column; gap: 6px">
+<span class="mono" style="font-size: 13px; font-weight: 500; color: #0E8C7A">01</span>
+<h3 class="hiw-title" style="margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600; animation-delay: 0s">do it manually first</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #15151A">From <strong style="font-weight: 600">first principles</strong>, as the user would. No shortcuts before I understand the <strong style="font-weight: 600">grunt work</strong>.</p>
+</li>
+<li style="padding: 0 0 28px; display: flex; flex-direction: column; gap: 6px">
+<span class="mono" style="font-size: 13px; font-weight: 500; color: #0E8C7A">02</span>
+<h3 class="hiw-title" style="margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600; animation-delay: -8s">document the process</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #15151A">Every step, as it <strong style="font-weight: 600">actually happened</strong>, not the <strong style="font-weight: 600">clean version</strong>.</p>
+</li>
+<li style="padding: 0 0 28px; display: flex; flex-direction: column; gap: 6px">
+<span class="mono" style="font-size: 13px; font-weight: 500; color: #0E8C7A">03</span>
+<h3 class="hiw-title" style="margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600; animation-delay: -6s">spot the patterns</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #15151A">What's <strong style="font-weight: 600">repetitive</strong>, what's <strong style="font-weight: 600">rule-based</strong>, what genuinely needs <strong style="font-weight: 600">judgment</strong>.</p>
+</li>
+<li style="padding: 0 0 28px; display: flex; flex-direction: column; gap: 6px">
+<span class="mono" style="font-size: 13px; font-weight: 500; color: #0E8C7A">04</span>
+<h3 class="hiw-title" style="margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600; animation-delay: -4s">automate what's verifiable</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #15151A">If I can write a <strong style="font-weight: 600">verifier</strong> and have enough <strong style="font-weight: 600">golden examples</strong>, it gets <strong style="font-weight: 600">automated or augmented</strong>.</p>
+</li>
+<li style="padding: 0 0 28px; display: flex; flex-direction: column; gap: 6px">
+<span class="mono" style="font-size: 13px; font-weight: 500; color: #0E8C7A">05</span>
+<h3 class="hiw-title" style="margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600; animation-delay: -2s">keep the taste for myself</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #15151A"><strong style="font-weight: 600">Review</strong>, <strong style="font-weight: 600">judgment calls</strong>, <strong style="font-weight: 600">the final call</strong>: the part <strong style="font-weight: 600">only a human</strong> should make.</p>
+</li>
+</ol>
+</div>
+<p style="margin: 0; font-size: 15px; color: #55555C; background: rgba(14, 140, 122, 0.08); border: 1px solid rgba(14, 140, 122, 0.22); border-radius: 12px; padding: 14px 18px">walked through on: the AEO rank-tracking MCP, built for Signalux</p>
+</section>
+
+<!-- WHAT I'M BUILDING -->
+<section style="border-top: 1px solid #DEDEDA; padding: clamp(48px, 8vw, 88px) 0; display: flex; flex-direction: column; gap: 24px">
+<h2 class="reveal" style="margin: 0; font-size: clamp(28px, 4.8vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">What I'm Building with AI</h2>
+<p class="reveal" style="margin: 0; font-size: 17px; line-height: 1.55; max-width: 600px">Everything here started as a problem in my own marketing work. Updated as I ship, no backlog, no polish, just what's live.</p>
+<div class="term reveal" id="build-log-term" style="margin-top: 8px">
+<div class="term-bar" aria-hidden="true">
+<span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+<span class="mono" style="margin-left: 8px; font-size: 11px; color: rgba(242, 242, 238, .45)">build-log.sh</span>
+<span style="margin-left: auto; display: flex; align-items: center; gap: 7px">
+<span class="term-wave"><span></span><span></span><span></span><span></span><span></span></span>
+<span class="mono" style="font-size: 10px; letter-spacing: .06em; color: rgba(242, 242, 238, .4)">live</span>
+</span>
+</div>
+<div class="term-body">
+<div class="term-row">
+<span>01&nbsp;&nbsp;<span id="tw-text">seo is solved, aeo isn't. citations and ranking factors are unpredictable and keep changing. building automations to rank consistently in ai overviews</span><span class="term-cursor" aria-hidden="true"></span></span>
+<span class="term-status"><span class="term-led building" aria-hidden="true"></span>building</span>
+</div>
+<div class="term-row">
+<span>02&nbsp;&nbsp;ai writing is mostly slop, manual writing is too slow. built a system to ship real articles fast without losing my take (<strong style="font-weight: 600; color: #F2F2EE">2hrs &#8594; 30min</strong>)</span>
+<span class="term-status"><span class="term-led shipped" aria-hidden="true"></span>shipped</span>
+</div>
+<div class="term-row">
+<span>03&nbsp;&nbsp;the engineering layer under both: ui, apis, databases, mvps, verifiers, evals, mcps, built from first principles as part of 100x Engineering cohort</span>
+<span class="term-status"><span class="term-led ongoing" aria-hidden="true"></span>ongoing</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MARKETING TRACK RECORD -->
+<section style="border-top: 1px solid #DEDEDA; padding: clamp(48px, 8vw, 88px) 0; display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.02em; color: #55555C">Marketing Track Record</p>
+<h2 class="reveal" style="margin: 0; font-size: clamp(28px, 4.8vw, 44px); line-height: 1.12; font-weight: 600; letter-spacing: -0.02em">6+ years in growth. 30+ brands, 12+ industries.</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<li style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 20px 0; border-top: 1px solid #DEDEDA">
+<span style="flex: 0 0 140px; font-size: 17px; font-weight: 600; color: #0E8C7A">KoinX</span>
+<span style="flex: 1 1 260px; font-size: 16px; line-height: 1.5"><strong style="font-weight: 600">100K+ users</strong> in under 90 days, CAC under $0.50.</span>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 20px 0; border-top: 1px solid #DEDEDA">
+<span style="flex: 0 0 140px; font-size: 17px; font-weight: 600; color: #0E8C7A">Saras</span>
+<span style="flex: 1 1 260px; font-size: 16px; line-height: 1.5"><strong style="font-weight: 600">100K+ users</strong>, on its way to Shark Tank.</span>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 20px 0; border-top: 1px solid #DEDEDA">
+<span style="flex: 0 0 140px; font-size: 17px; font-weight: 600; color: #0E8C7A">Hustle Club</span>
+<span style="flex: 1 1 260px; font-size: 16px; line-height: 1.5">0 to 100+ paying members, zero paid ads.</span>
+</li>
+<li style="display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 20px 0; border-top: 1px solid #DEDEDA; border-bottom: 1px solid #DEDEDA">
+<span style="flex: 0 0 140px; font-size: 17px; font-weight: 600; color: #0E8C7A">BondbloX</span>
+<span style="flex: 1 1 260px; font-size: 16px; line-height: 1.5">ran the full growth stack solo: paid, lifecycle, retention.</span>
+</li>
+</ul>
+<a href="https://tj.signalux.co" target="_blank" rel="noopener" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600">Full history → tj.signalux.co</a>
+</section>
+
+<!-- BRAIN ON -->
+<section style="border-top: 1px solid #DEDEDA; padding: clamp(48px, 8vw, 88px) 0; display: flex; flex-direction: column; gap: 24px">
+<h2 class="reveal" style="margin: 0; font-size: clamp(28px, 4.8vw, 44px); line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; max-width: 620px">Get A Peek Inside Tj's Brain On <span style="color: #0E8C7A">AI-Native Marketing</span></h2>
+<div class="brain-icons">
+<a href="https://www.linkedin.com/in/saitejachallapalli/" target="_blank" rel="noopener" aria-label="LinkedIn">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.86 0-2.14 1.45-2.14 2.94v5.66H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+</a>
+<a href="https://signalux.co" target="_blank" rel="noopener" aria-label="Blog">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+</a>
+</div>
+<div class="brain-grid">
+<div class="brain-col">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em">Writing on the <span class="hero-highlight">blog</span></h3>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #15151A"><span style="color: #0E8C7A; font-weight: 600">&ldquo;</span>research on seo and getting cited by ai search, written for early-stage marketers and bootstrapped founders.<span style="color: #0E8C7A; font-weight: 600">&rdquo;</span></p>
+<div class="brain-viewport">
+<div class="brain-track">
+<div class="brain-card"><img class="brain-img" src="/v2/assets/brain-blog/aeo-why-not-cited.png" alt="Signalux blog post: Why Isn't My Site Cited in AI Overviews? 6 Real Causes" loading="lazy"></div>
+<div class="brain-card"><img class="brain-img" src="/v2/assets/brain-blog/aeo-rank-chatgpt-claude-google.png" alt="Signalux blog post: How to Rank in ChatGPT, Claude and Google AI Overviews" loading="lazy"></div>
+<div class="brain-card"><img class="brain-img" src="/v2/assets/brain-blog/ai-seo-track-brand-mentions.png" alt="Signalux blog post: Best Tools to Track Brand Mentions in ChatGPT" loading="lazy"></div>
+<div class="brain-card"><img class="brain-img" src="/v2/assets/brain-blog/seo-case-study-plausible.png" alt="Signalux blog post: Plausible's SEO Playbook" loading="lazy"></div>
+<div class="brain-card"><img class="brain-img" src="/v2/assets/brain-blog/aeo-get-cited-chatgpt-2026.png" alt="Signalux blog post: How to Get Cited by ChatGPT in 2026" loading="lazy"></div>
+<div class="brain-card"><img class="brain-img" src="/v2/assets/brain-blog/aeo-rank-ai-overviews-2026.png" alt="Signalux blog post: How to Rank in Google AI Overviews (A 2026 Playbook)" loading="lazy"></div>
+<div class="brain-card"><img class="brain-img" src="/v2/assets/brain-blog/aeo-optimize-content-ai-search.png" alt="Signalux blog post: How to Optimize Content for AI Search" loading="lazy"></div>
+<div class="brain-card"><img class="brain-img" src="/v2/assets/brain-blog/seo-topic-clusters-pillar-pages.png" alt="Signalux blog post: Topic Clusters and Pillar Pages" loading="lazy"></div>
+<div class="brain-card"><img class="brain-img" src="/v2/assets/brain-blog/seo-keyword-cannibalization.png" alt="Signalux blog post: How to Fix Keyword Cannibalization Before It Splits Your Rankings" loading="lazy"></div>
+<div class="brain-card"><img class="brain-img" src="/v2/assets/brain-blog/seo-faq-schema-2026.png" alt="Signalux blog post: Is FAQ Schema Still Worth It in 2026?" loading="lazy"></div>
+<div class="brain-card brain-dup" aria-hidden="true"><img class="brain-img" src="/v2/assets/brain-blog/aeo-why-not-cited.png" alt="" loading="lazy"></div>
+<div class="brain-card brain-dup" aria-hidden="true"><img class="brain-img" src="/v2/assets/brain-blog/aeo-rank-chatgpt-claude-google.png" alt="" loading="lazy"></div>
+<div class="brain-card brain-dup" aria-hidden="true"><img class="brain-img" src="/v2/assets/brain-blog/ai-seo-track-brand-mentions.png" alt="" loading="lazy"></div>
+<div class="brain-card brain-dup" aria-hidden="true"><img class="brain-img" src="/v2/assets/brain-blog/seo-case-study-plausible.png" alt="" loading="lazy"></div>
+<div class="brain-card brain-dup" aria-hidden="true"><img class="brain-img" src="/v2/assets/brain-blog/aeo-get-cited-chatgpt-2026.png" alt="" loading="lazy"></div>
+<div class="brain-card brain-dup" aria-hidden="true"><img class="brain-img" src="/v2/assets/brain-blog/aeo-rank-ai-overviews-2026.png" alt="" loading="lazy"></div>
+<div class="brain-card brain-dup" aria-hidden="true"><img class="brain-img" src="/v2/assets/brain-blog/aeo-optimize-content-ai-search.png" alt="" loading="lazy"></div>
+<div class="brain-card brain-dup" aria-hidden="true"><img class="brain-img" src="/v2/assets/brain-blog/seo-topic-clusters-pillar-pages.png" alt="" loading="lazy"></div>
+<div class="brain-card brain-dup" aria-hidden="true"><img class="brain-img" src="/v2/assets/brain-blog/seo-faq-schema-2026.png" alt="" loading="lazy"></div>
+<div class="brain-card brain-dup" aria-hidden="true"><img class="brain-img" src="/v2/assets/brain-blog/seo-keyword-cannibalization.png" alt="" loading="lazy"></div>
+</div>
+</div>
+</div>
+<div class="brain-col">
+<h3 style="margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em">Writing on <span class="hero-highlight">LinkedIn</span></h3>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #15151A"><span style="color: #0E8C7A; font-weight: 600">&ldquo;</span>where i write about ai and marketing, as i build it.<span style="color: #0E8C7A; font-weight: 600">&rdquo;</span></p>
+<div class="brain-viewport">
+<div class="brain-track brain-track-short">
+<div class="brain-card"><img class="brain-img" src="/v2/assets/brain-linkedin/day6-reddit-ai-overview-sources.webp" alt="LinkedIn post: where the ai got its answer from, across about 50 sources, reddit showed up only once" loading="lazy"></div>
+<div class="brain-card"><img class="brain-img" src="/v2/assets/brain-linkedin/day7-ranked-1-missing-ai-answer.webp" alt="LinkedIn post: ranked #1, missing from the ai answer: ranking and being named are two different games" loading="lazy"></div>
+<div class="brain-card"><img class="brain-img" src="/v2/assets/brain-linkedin/day8-same-prompt-different-answer.webp" alt="LinkedIn post: same prompt, different answer: one screenshot proves nothing" loading="lazy"></div>
+<div class="brain-card"><img class="brain-img" src="/v2/assets/brain-linkedin/day10-screen-is-not-the-system.webp" alt="LinkedIn post: the screen is not the system" loading="lazy"></div>
+<div class="brain-card"><img class="brain-img" src="/v2/assets/brain-linkedin/day12-followup-decides-chat-upload.webp" alt="LinkedIn post: the follow-up decides: a chat with upload" loading="lazy"></div>
+<div class="brain-card"><img class="brain-img" src="/v2/assets/brain-linkedin/day13-broke-it-on-purpose.webp" alt="LinkedIn post: i broke it on purpose: no error doesn't mean correct" loading="lazy"></div>
+<div class="brain-card"><img class="brain-img" src="/v2/assets/brain-linkedin/day17-client-side-server-side.webp" alt="LinkedIn post: client side, server side, take an input, return an output, that's a service" loading="lazy"></div>
+<div class="brain-card"><img class="brain-img" src="/v2/assets/brain-linkedin/day18-four-parts-status-code.webp" alt="LinkedIn post: four parts and a status code: an api is the interface between two machines" loading="lazy"></div>
+<div class="brain-card"><img class="brain-img" src="/v2/assets/brain-linkedin/day20-get-vs-post.webp" alt="LinkedIn post: GET vs POST: generate is create" loading="lazy"></div>
+<div class="brain-card brain-dup" aria-hidden="true"><img class="brain-img" src="/v2/assets/brain-linkedin/day6-reddit-ai-overview-sources.webp" alt="" loading="lazy"></div>
+<div class="brain-card brain-dup" aria-hidden="true"><img class="brain-img" src="/v2/assets/brain-linkedin/day7-ranked-1-missing-ai-answer.webp" alt="" loading="lazy"></div>
+<div class="brain-card brain-dup" aria-hidden="true"><img class="brain-img" src="/v2/assets/brain-linkedin/day8-same-prompt-different-answer.webp" alt="" loading="lazy"></div>
+<div class="brain-card brain-dup" aria-hidden="true"><img class="brain-img" src="/v2/assets/brain-linkedin/day10-screen-is-not-the-system.webp" alt="" loading="lazy"></div>
+<div class="brain-card brain-dup" aria-hidden="true"><img class="brain-img" src="/v2/assets/brain-linkedin/day12-followup-decides-chat-upload.webp" alt="" loading="lazy"></div>
+<div class="brain-card brain-dup" aria-hidden="true"><img class="brain-img" src="/v2/assets/brain-linkedin/day13-broke-it-on-purpose.webp" alt="" loading="lazy"></div>
+<div class="brain-card brain-dup" aria-hidden="true"><img class="brain-img" src="/v2/assets/brain-linkedin/day17-client-side-server-side.webp" alt="" loading="lazy"></div>
+<div class="brain-card brain-dup" aria-hidden="true"><img class="brain-img" src="/v2/assets/brain-linkedin/day18-four-parts-status-code.webp" alt="" loading="lazy"></div>
+<div class="brain-card brain-dup" aria-hidden="true"><img class="brain-img" src="/v2/assets/brain-linkedin/day20-get-vs-post.webp" alt="" loading="lazy"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section style="border-top: 1px solid #DEDEDA; padding: clamp(48px, 8vw, 88px) 0; display: flex; flex-direction: column; gap: 20px">
+<h2 class="reveal" style="margin: 0; font-size: clamp(28px, 4.8vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em">About</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; max-width: 640px">Full-stack marketer, <strong style="font-weight: 600">6+ years</strong> running growth for <strong style="font-weight: 600">30+ companies</strong>: B2B SaaS, fintech, and everything in between. Paid acquisition, SEO, CRO, creative strategy, lifecycle, GTM positioning, the whole stack. Built three things of my own along the way, one of which actually made money.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; max-width: 640px">I've always been the person who wants to scale things with systems, not just effort. That's what pulled me into building AI agents that do the work instead of me doing it by hand, and that's the job now.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; max-width: 640px">Looking for a growth role at an ambitious AI-native SaaS company, where building the system is the job, not a side project.</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="border-top: 1px solid #DEDEDA; padding: clamp(48px, 8vw, 88px) 0 clamp(72px, 12vw, 128px); display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: clamp(32px, 5.4vw, 52px); line-height: 1.1; font-weight: 600; letter-spacing: -0.025em">Hiring? Curious? <a href="https://www.linkedin.com/in/saitejachallapalli/" target="_blank" rel="noopener">DM me</a>.</h2>
+<p style="margin: 0; display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 15px">
+<a href="https://x.com/SaitejaChallap1" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px">X</a>
+<a href="https://cal.com/tj-signalux/20min" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px">Book a call</a>
+<a href="https://drive.google.com/file/d/1CvznT1jAglhCRse_71kt5-etiqxWaUgt/view?usp=sharing" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px">Download résumé</a>
+</p>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('hiw-replay');
+  var dot = document.getElementById('hiw-dot');
+  var titles = document.querySelectorAll('.hiw-title');
+  var toggled = false;
+  if (btn) {
+    btn.addEventListener('click', function () {
+      toggled = !toggled;
+      dot.className = toggled ? 'hiw-dot hiw-b' : 'hiw-dot';
+      titles.forEach(function (t) {
+        t.className = toggled ? 'hiw-title hiw-b' : 'hiw-title';
+      });
+    });
+  }
+
+  // scroll progress bar
+  var bar = document.getElementById('scroll-progress');
+  function updateBar() {
+    var doc = document.documentElement;
+    var scrollTop = doc.scrollTop || document.body.scrollTop;
+    var scrollHeight = (doc.scrollHeight || document.body.scrollHeight) - doc.clientHeight;
+    var pct = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+    if (bar) bar.style.width = pct + '%';
+  }
+  if (bar) {
+    document.addEventListener('scroll', updateBar, { passive: true });
+    window.addEventListener('resize', updateBar);
+    updateBar();
+  }
+
+  // kinetic scroll reveals
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // build log typewriter loop (starts once the terminal scrolls into view)
+  var twEl = document.getElementById('tw-text');
+  var twTerm = document.getElementById('build-log-term');
+  if (twEl && twTerm && !reduceMotion) {
+    var fullText = twEl.textContent;
+    var i = fullText.length;
+    var mode = 'hold';
+    function twStep() {
+      if (mode === 'typing') {
+        i++;
+        twEl.textContent = fullText.slice(0, i);
+        if (i >= fullText.length) { mode = 'hold'; setTimeout(twStep, 6000); return; }
+        setTimeout(twStep, 26);
+      } else if (mode === 'erasing') {
+        i--;
+        twEl.textContent = fullText.slice(0, i);
+        if (i <= 0) { mode = 'typing'; setTimeout(twStep, 500); return; }
+        setTimeout(twStep, 12);
+      } else {
+        mode = 'erasing';
+        twStep();
+      }
+    }
+    if ('IntersectionObserver' in window) {
+      var twIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            setTimeout(twStep, 6000);
+            twIo.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+      twIo.observe(twTerm);
+    }
+  }
+
+  var revealEls = document.querySelectorAll('.reveal');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
