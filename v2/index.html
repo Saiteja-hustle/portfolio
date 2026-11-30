@@ -76,6 +76,13 @@ a:hover,a:focus,a:active{color:#15151A;text-decoration-color:#0E8C7A;text-decora
 .term-wave span:nth-child(5){animation-delay:.25s}
 @keyframes term-wave-bar{0%,100%{height:3px}50%{height:12px}}
 @media (prefers-reduced-motion: reduce){.term-led.building,.term-cursor{animation:none}.term-wave span{animation:none;height:6px}}
+
+/* hero highlight + nav */
+.hero-highlight{background-image:linear-gradient(transparent 60%, rgba(14,140,122,.32) 60%);padding:0 .04em}
+.site-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px;padding-bottom:clamp(28px,5vw,44px)}
+.site-nav a{font-size:14px;text-decoration:none;color:#15151A}
+.site-nav a:hover{text-decoration:underline;text-decoration-color:#0E8C7A;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.site-nav-links{display:flex;gap:clamp(16px,3vw,28px);flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -83,13 +90,23 @@ a:hover,a:focus,a:active{color:#15151A;text-decoration-color:#0E8C7A;text-decora
 <div style="background: #F2F2EE; color: #15151A; font-family: 'Instrument Sans', system-ui, sans-serif; min-height: 100vh; -webkit-font-smoothing: antialiased">
 <main style="max-width: 760px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px)">
 
+<!-- NAV -->
+<nav class="site-nav" style="padding-top: clamp(20px, 4vw, 32px)">
+<span class="mono" style="font-size: 14px; font-weight: 600; color: #15151A">tj</span>
+<div class="site-nav-links">
+<a href="https://tj.signalux.co" target="_blank" rel="noopener">Portfolio</a>
+<a href="https://signalux.co" target="_blank" rel="noopener">Writing</a>
+<a href="https://www.linkedin.com/in/saitejachallapalli/" target="_blank" rel="noopener">Connect</a>
+</div>
+</nav>
+
 <!-- HERO -->
-<section style="padding: clamp(56px, 12vw, 128px) 0 clamp(64px, 10vw, 112px); display: flex; flex-direction: column; gap: 28px">
+<section style="padding: 0 0 clamp(64px, 10vw, 112px); display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 40px">
 <img src="/v2/assets/b7a10cc0ece089b600fda08bddcede47.jpg" alt="Tj (Sai Teja Challapalli)" style="flex: 0 0 240px; width: 240px; height: 280px; object-fit: cover; object-position: 50% 25%">
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-top: 4px">
-<p style="margin: 0; font-size: 13px; line-height: 1.6; font-weight: 500; letter-spacing: 0.02em; color: #55555C">AI-Native Growth Marketer · 2x Founder · Scaled 30+ Brands · Indie Maker · Micro SaaS</p>
-<h1 style="margin: 0; font-size: clamp(30px, 5.2vw, 52px); line-height: 1.08; font-weight: 600; letter-spacing: -0.025em; color: #15151A">forward-deployed marketer who builds AI agents to run the parts of the job that used to take me.</h1>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; font-weight: 500; letter-spacing: 0.02em; color: #55555C">AI-Native Growth Marketer · 2x Founder · Scaled 30+ Brands · Indie Maker · Micro SaaS<span class="term-cursor" aria-hidden="true" style="height: 11px; vertical-align: -1px"></span></p>
+<h1 style="margin: 0; font-size: clamp(30px, 5.2vw, 52px); line-height: 1.12; font-weight: 400; letter-spacing: -0.02em; color: #15151A">forward-deployed marketer who <strong class="hero-highlight" style="font-weight: 700">builds AI agents</strong> to run the parts of the job that used to take me.</h1>
 </div>
 </div>
 <p style="margin: 0; font-size: clamp(17px, 2.4vw, 20px); line-height: 1.55; color: #15151A; max-width: 620px"><strong style="font-weight: 600">6+ years</strong> in growth across <strong style="font-weight: 600">30+ startups</strong>, including VC-backed fintechs KoinX and BondbloX. built <strong style="font-weight: 600">3</strong> of my own along the way.</p>
